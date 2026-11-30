@@ -25,6 +25,8 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
 
   const go = (next: number) => setIndex((next + total) % total)
   const running = playing && !held
+  const artworkMode = slides.every((slide) => slide.artworkOnly)
+  const activeSlide = slides[index] ?? slides[0]
 
   return (
     <section
@@ -38,7 +40,7 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
     >
       <h1 className="sr-only">{chinese ? 'JUFTECH 工业自动化设备与控制系统' : 'JUFTECH industrial automation equipment and control systems'}</h1>
 
-      <div className="grid" aria-live={playing ? 'off' : 'polite'}>
+      <div className={cn('grid', artworkMode && 'bg-stage')} aria-live={playing ? 'off' : 'polite'}>
         {slides.map((slide, i) => {
           const active = i === index
           const imageStyle = {
@@ -46,6 +48,37 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
             '--fx-m': `${slide.focusMobile}%`,
           } as CSSProperties
           const right = slide.textSide === 'right'
+
+          if (slide.artworkOnly) {
+            return (
+              <div
+                key={slide.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={chinese ? `第${i + 1}张，共${total}张` : `${i + 1} of ${total}`}
+                aria-hidden={!active}
+                inert={!active}
+                data-active={active}
+                className="hero-slide relative [grid-area:1/1]"
+              >
+                <Link
+                  href={slide.primary.href}
+                  aria-label={slide.title}
+                  className="relative mx-auto block aspect-[16/9] w-full max-w-[1920px] overflow-hidden bg-stage focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring"
+                >
+                  <Image
+                    src={slide.image || '/placeholder.svg'}
+                    alt={slide.imageAlt}
+                    fill
+                    priority={i === 0}
+                    sizes="100vw"
+                    className="hero-img object-cover"
+                    style={imageStyle}
+                  />
+                </Link>
+              </div>
+            )
+          }
 
           return (
             <div
@@ -68,12 +101,6 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
                   className="hero-img object-cover"
                   style={imageStyle}
                 />
-                {(slide.id === 'uav-tablets' || slide.id === 'forming-machines') && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-[min(46vw,650px)] bg-[linear-gradient(90deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.25)_48%,rgba(0,0,0,0)_100%)] lg:block"
-                  />
-                )}
               </div>
 
               <div className="relative bg-white lg:absolute lg:inset-0 lg:flex lg:items-center lg:bg-transparent lg:pb-24 lg:pt-6">
@@ -122,8 +149,13 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
         })}
       </div>
 
-      <div className="border-t border-border bg-white lg:absolute lg:inset-x-0 lg:bottom-6 lg:z-10 lg:border-t-0 lg:bg-transparent">
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3 lg:py-0">
+      <div
+        className={cn(
+          'border-t border-border bg-white',
+          !artworkMode && 'lg:absolute lg:inset-x-0 lg:bottom-6 lg:z-10 lg:border-t-0 lg:bg-transparent',
+        )}
+      >
+        <div className={cn('wrap flex flex-wrap items-center justify-between gap-3 py-3', !artworkMode && 'lg:py-0')}>
           <div className="flex max-w-full items-center gap-0.5 rounded-md border border-border bg-white p-1 shadow-sm sm:gap-1">
             <button type="button" aria-label={chinese ? '上一张' : 'Previous slide'} className={controlButton} onClick={() => go(index - 1)}>
               <ChevronLeft className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -183,9 +215,20 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
             </span>
           </div>
 
-          <p className="rounded-md bg-white/90 px-2 py-1 text-xs text-muted-foreground lg:border lg:border-border">
-            {chinese ? '应用场景概念示意图' : 'Concept artwork for application overview'}
-          </p>
+          {artworkMode && activeSlide ? (
+            <div className="flex items-center gap-2">
+              <Link href={activeSlide.primary.href} className={cn(btnSignal, 'h-9 px-3.5 text-xs')}>
+                {activeSlide.primary.label}
+              </Link>
+              <Link href={activeSlide.secondary.href} className={cn(btnOutline, 'h-9 px-3.5 text-xs')}>
+                {activeSlide.secondary.label}
+              </Link>
+            </div>
+          ) : (
+            <p className="rounded-md bg-white/90 px-2 py-1 text-xs text-muted-foreground lg:border lg:border-border">
+              {chinese ? '应用场景概念示意图' : 'Concept artwork for application overview'}
+            </p>
+          )}
         </div>
       </div>
     </section>
