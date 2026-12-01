@@ -135,7 +135,7 @@ export function SolutionsPreview({ detailed = false, products = [], limit, local
           {items.map((item, i) => {
             const product = products.find((entry) => entry.slug === item.imageProductSlug && entry.images?.[0])
               ?? products.find((entry) => item.familySlugs.includes(entry.familySlug) && entry.images?.[0])
-            const image = product?.images?.[0]
+            const image = item.image ?? product?.images?.[0]
             return (
             <Reveal as="li" key={item.slug} index={i % 3} className="h-full">
               <article id={item.slug} className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-lg border border-border bg-white transition-[border-color,box-shadow] duration-200 hover:border-primary hover:shadow-[0_16px_36px_-22px_rgba(10,74,158,0.55)]">
@@ -245,61 +245,91 @@ export function FactsBand({ locale = 'en' }: { locale?: Locale } = {}) {
 
 export function TextileUpgradeSpotlight({ locale = 'en' }: { locale?: Locale } = {}) {
   const zh = locale === 'zh-CN'
-  const pillars = zh
+  const industries = zh
     ? [
         {
           step: '01',
-          title: '成熟标准化智能缝制硬件整合',
-          text: '整合智能模板缝纫机、自动裁床等成熟标准化设备及完整 CE 认证文件，聚焦整线方案整合与工艺适配。',
+          title: '汽车零部件产线升级',
+          text: '产线安全回路升级（ISO13849）、伺服压装、自动拧紧模组、激光打码 SN 全链路追溯、工装快换混线升级。',
+          focus: '精益落地：节拍平衡、Poka-Yoke 防错、TPM 设备维护，降低停机损失。',
         },
         {
           step: '02',
-          title: '样板产线落地与现场工艺调试',
-          text: '面向越南、柬埔寨、印尼、孟加拉等东南亚纺织服装厂，按车间布局推进产线排布、样板线实施与工艺参数调试。',
+          title: '3C 电子自动化产线升级',
+          text: '小型机械手上下料、自动点胶 / 焊锡、视觉外观检测、FT 功能自动化测试、扫码数据采集。',
+          focus: '精益重点：SMED 快速换线、线体平衡、减少人工重复作业。',
         },
         {
           step: '03',
-          title: '本地培训、远程运维与持续升级',
-          text: '配套提供 1–2 周本地工人操作培训与远程运维技术支持，并持续承接后续产线扩建、工位升级及电控改造。',
+          title: '光伏产线自动化升级',
+          text: '真空自动上下料、EL 缺陷视觉检测、SECS/GEM 设备联网、产线批次追溯，减少碎片与异物污染。',
+          focus: '精益目标：减少 WIP 在制品，降低批量报废风险。',
+        },
+        {
+          step: '04',
+          title: '新能源锂电 / 储能产线升级',
+          text: '满足防爆、防腐、消防联动与全流程强制追溯；覆盖极片裁切、卷绕叠片自动化升级、电芯外观视觉分选、电压内阻自动测试及 SN 码绑定工艺数据。',
+          focus: '精益管控：防混料、严控工艺波动，降低电芯报废率。',
+        },
+        {
+          step: '05',
+          title: '纺织设备自动化升级',
+          text: '应对高温、高湿、粉尘车间环境，实施老织机与染整设备通讯升级、布面疵点视觉检测、筒纱 AGV 转运及上位机 OEE 产量监控。',
+          focus: '电控适配：IP54 防护电控柜、防尘除湿，Modbus 对接老旧纺织单机。',
         },
       ]
     : [
         {
           step: '01',
-          title: 'Standardized Smart Sewing Hardware Integration',
-          text: 'Integrates proven smart template sewing machines and automatic cutting tables with complete CE certification files, focused on line-level engineering and process adaptation.',
+          title: 'Automotive Parts Line Upgrades',
+          text: 'Safety circuit upgrades (ISO 13849), servo pressing, automatic tightening modules, laser SN full-chain traceability and quick-change mixed-model tooling.',
+          focus: 'Lean focus: takt-time balancing, Poka-Yoke error-proofing and TPM maintenance to reduce downtime.',
         },
         {
           step: '02',
-          title: 'Pilot Line Deployment & Process Commissioning',
-          text: 'Built for textile and garment factories across Vietnam, Cambodia, Indonesia and Bangladesh—covering workshop line layout, pilot line launch and on-site process tuning.',
+          title: '3C Electronics Automation Line Upgrades',
+          text: 'Compact robotic loading/unloading, automated dispensing and soldering, visual surface inspection, automated FT functional testing and barcode data capture.',
+          focus: 'Lean focus: SMED fast changeover, line balancing and reduced repetitive manual handling.',
         },
         {
           step: '03',
-          title: 'Operator Training, Remote Support & Expansion',
-          text: 'Includes 1–2 weeks of local operator training and remote operations technical support, followed by ongoing line expansion, workstation upgrades and electrical cabinet support.',
+          title: 'Photovoltaic Line Automation Upgrades',
+          text: 'Vacuum automatic loading/unloading, EL defect vision inspection, SECS/GEM equipment networking and batch traceability to minimize breakage and contamination.',
+          focus: 'Lean goal: lower WIP inventory and reduce batch scrap risk.',
+        },
+        {
+          step: '04',
+          title: 'Lithium Battery & Energy Storage Line Upgrades',
+          text: 'Built for explosion-proof, anti-corrosion and fire-interlock requirements with full traceability: electrode cutting, winding/stacking automation, cell vision sorting, OCV/IR testing and SN process binding.',
+          focus: 'Lean control: mix-up prevention and tighter process control to lower cell scrap rates.',
+        },
+        {
+          step: '05',
+          title: 'Textile Equipment Automation Upgrades',
+          text: 'Engineered for high-temperature, humid and dusty workshops: legacy loom and dyeing machine communication upgrades, fabric defect vision inspection, bobbin AGV transport and host OEE monitoring.',
+          focus: 'Electrical adaptation: IP54 dust- and moisture-protected control cabinets with Modbus integration for legacy standalone machines.',
         },
       ]
 
   return (
-    <section id="sea-textile-smart-sewing" aria-labelledby="sea-textile-title" className="scroll-mt-24 border-y border-border bg-stage py-16 md:py-24">
+    <section id="production-line-upgrade-spotlight" aria-labelledby="line-upgrade-title" className="scroll-mt-24 border-y border-border bg-stage py-16 md:py-24">
       <div className="wrap">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+        <div className="max-w-4xl">
           <Reveal>
             <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-signal-ink">
-              {zh ? '第七大类 · 自动化升级技术服务重点方向' : 'Business Line 07 · Featured Technical Service'}
+              {zh ? '核心主推 · 自动化产线升级与精益生产' : 'Core Focus · Production Line Automation & Lean Upgrades'}
             </p>
-            <h2 id="sea-textile-title" className="mt-3 text-2xl font-semibold leading-tight text-ink sm:text-3xl lg:text-4xl">
-              {zh ? '东南亚纺织服装厂智能缝制自动化升级方案集成' : 'Southeast Asia Textile & Garment Smart Sewing Automation Upgrade'}
+            <h2 id="line-upgrade-title" className="mt-3 text-2xl font-semibold leading-tight text-ink sm:text-3xl lg:text-4xl">
+              {zh ? '自动化产线升级｜精益生产升级 一站式解决方案' : 'Production Line Automation & Lean Manufacturing One-Stop Solutions'}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               {zh
-                ? '依托九峰在工业控制软件开发、电气控制柜制作与现场工艺调试方面的工程能力，面向东南亚纺织服装制造企业提供一站式智能缝制产线升级集成服务，帮助工厂高效解决用工与产能升级痛点。'
-                : 'Backed by JUFTECH control software engineering, electrical cabinet fabrication and field commissioning capabilities, we deliver integrated smart sewing automation upgrades for Southeast Asian textile and garment factories seeking higher throughput and consistent stitch quality.'}
+                ? '针对汽车零部件、3C 电子、光伏、新能源锂电、纺织设备老产线模块化升级，提供存量产线精益诊断、电控升级、数字化采集，工厂落地交付。'
+                : 'Modular automation upgrades for existing production lines across automotive parts, 3C electronics, photovoltaics, lithium battery / energy storage and textile equipment—covering lean assessment, electrical control upgrades, digital data collection and factory delivery.'}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href={localePath('/contact?product=sea-textile-smart-sewing#rfq', locale)} className={btnSignal}>
-                {zh ? '咨询智能缝制升级方案' : 'Discuss Smart Sewing Upgrade'}
+              <Link href={localePath('/contact?product=production-line-upgrade#rfq', locale)} className={btnSignal}>
+                {zh ? '咨询产线升级方案' : 'Discuss Line Upgrade Solution'}
                 <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
               <Link href={localePath('/products?family=outsourcing-services-for-control-software-plc-labview-c', locale)} className={btnOutline}>
@@ -307,23 +337,24 @@ export function TextileUpgradeSpotlight({ locale = 'en' }: { locale?: Locale } =
               </Link>
             </div>
           </Reveal>
-
-          <ol className="space-y-4">
-            {pillars.map((item, i) => (
-              <Reveal as="li" key={item.step} index={i} className="rounded-lg border border-border bg-white p-5 sm:p-6">
-                <div className="flex items-start gap-4">
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-white">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
         </div>
+
+        <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {industries.map((item, i) => (
+            <Reveal as="li" key={item.step} index={i % 3} className="flex h-full flex-col rounded-lg border border-border bg-white p-5 sm:p-6">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-white">
+                  {item.step}
+                </span>
+                <h3 className="text-base font-semibold text-ink sm:text-lg">{item.title}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              <p className="mt-auto border-t border-border pt-3.5 text-xs font-medium leading-relaxed text-ink">
+                {item.focus}
+              </p>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </section>
   )

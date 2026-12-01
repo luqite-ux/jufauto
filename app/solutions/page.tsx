@@ -24,8 +24,8 @@ export default async function SolutionsPage() {
         description="Each solution area combines product families into a working station or line. Scope is defined with your engineers during requirement analysis."
         crumbs={[{ label: 'Solutions' }]}
       />
-      <TextileUpgradeSpotlight />
       <SolutionsPreview detailed products={products} />
+      <TextileUpgradeSpotlight />
       <CaseStudiesSection products={products} />
       <ProcessSection />
       <RfqSection />

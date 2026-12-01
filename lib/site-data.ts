@@ -108,8 +108,8 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
     slug: 'outsourcing-services-for-control-software-plc-labview-c',
     name: 'Control Software, Electrical Cabinets & Technical Services',
-    short: 'Industrial control software, electrical cabinet fabrication and automation upgrade technical services—including Southeast Asia garment smart sewing line integration.',
-    description: 'PLC, LabVIEW and C# control software development, custom electrical control cabinets, and turnkey automation upgrade technical services.',
+    short: 'Industrial control software, electrical cabinet fabrication and one-stop production line automation upgrade technical services.',
+    description: 'PLC, LabVIEW and C# control software development, custom electrical control cabinets, and turnkey production line automation upgrade technical services.',
     icon: 'braces',
   },
 ]
@@ -456,19 +456,41 @@ export const SOLUTIONS: {
   icon: IconKey
   familySlugs: string[]
   imageProductSlug?: string
+  image?: { src: string; alt: string }
   points: string[]
 }[] = [
   {
-    slug: 'sea-textile-smart-sewing',
-    title: 'Southeast Asia Textile & Garment Smart Sewing Upgrade',
-    text: 'Turnkey automation upgrade integration for garment and textile factories in Vietnam, Cambodia, Indonesia and Bangladesh—combining CE-certified smart sewing hardware with line layout, commissioning and technical services.',
-    icon: 'workflow',
-    familySlugs: ['outsourcing-services-for-control-software-plc-labview-c', 'forming-machine'],
-    imageProductSlug: 'control-cabinet',
+    slug: 'assembly-and-fastening',
+    title: 'Non-Standard Automation & Custom Equipment',
+    text: 'Custom automation stations and multi-station lines engineered around your workpiece, process sequence and plant layout, integrated with standardized tightening and feeding systems.',
+    icon: 'cog',
+    familySlugs: ['non-standard-automated-customized-equipment', 'standard-tightening-feeding'],
+    imageProductSlug: 'horn-assembly-production-line',
+    image: {
+      src: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/jufauto/solutions/custom-automation-v2.jpg',
+      alt: 'Non-standard custom automation production line with robotic arm, conveyor and control system',
+    },
     points: [
-      'Smart template sewing & automatic cutter line integration with CE documentation',
-      'Pilot line deployment, process tuning and 1–2 week local operator training',
-      'Remote operations support plus ongoing line expansion and station upgrades',
+      'Non-standard custom equipment and multi-station assembly lines',
+      'Standardized automatic tightening units integrated on-line',
+      'Bowl, step and drum feeding systems tailored to parts',
+    ],
+  },
+  {
+    slug: 'production-line-upgrade',
+    title: 'Production Line Automation Upgrades',
+    text: 'One-stop lean production and modular automation upgrades for existing lines across automotive parts, 3C electronics, photovoltaics, lithium battery/energy storage and textile equipment—from lean assessment and electrical upgrades to digital data collection and factory delivery.',
+    icon: 'workflow',
+    familySlugs: ['outsourcing-services-for-control-software-plc-labview-c', 'non-standard-automated-customized-equipment'],
+    imageProductSlug: 'control-cabinet',
+    image: {
+      src: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/jufauto/banner/en-banner-4.png',
+      alt: 'Factory automation upgrades from standalone automation to digital production lines across five key industries',
+    },
+    points: [
+      'Modular upgrades for automotive, 3C, PV, lithium battery and textile lines',
+      'Lean assessment, electrical control upgrades and digital data collection',
+      'Shorter shutdown windows with turnkey factory delivery',
     ],
   },
   {
@@ -478,23 +500,14 @@ export const SOLUTIONS: {
     icon: 'braces',
     familySlugs: ['outsourcing-services-for-control-software-plc-labview-c'],
     imageProductSlug: 'control-cabinet',
+    image: {
+      src: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/products/98f85dd9-ba33-44b6-86b2-6dc81286d8b3/control-cabinet-20261201/cabinet-01.jpg',
+      alt: 'Double-row industrial electrical control cabinet production workshop',
+    },
     points: [
       'Electrical control cabinet design, wiring and panel fabrication',
       'PLC, LabVIEW, C# control software and HMI/SCADA monitoring',
       'On-site commissioning, operator training and remote technical support',
-    ],
-  },
-  {
-    slug: 'assembly-and-fastening',
-    title: 'Non-Standard Automation & Tightening/Feeding',
-    text: 'Custom automation lines combined with standardized tightening units and feeding systems in guarded production stations.',
-    icon: 'cog',
-    familySlugs: ['non-standard-automated-customized-equipment', 'standard-tightening-feeding'],
-    imageProductSlug: 'horn-assembly-production-line',
-    points: [
-      'Non-standard multi-station assembly lines',
-      'Standardized automatic tightening units',
-      'Bowl, step and drum feeding systems',
     ],
   },
   {

@@ -105,7 +105,7 @@ const FAMILY_PRESENTATION_ZH: Record<string, Pick<ProductFamily, 'name' | 'short
   },
   'outsourcing-services-for-control-software-plc-labview-c': {
     name: '控制软件开发、电柜制作与技术服务',
-    short: '工业控制软件开发、电气控制柜制作及东南亚纺织智能缝制升级等自动化技术服务。',
+    short: '工业控制软件开发、电气控制柜制作及自动化产线升级与精益生产一站式技术服务。',
     description: '提供 PLC/LabVIEW/C# 控制软件开发、电柜成套制作及整线自动化升级技术服务。',
   },
 }
