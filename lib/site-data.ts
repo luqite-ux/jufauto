@@ -478,7 +478,7 @@ export const SOLUTIONS: {
   },
   {
     slug: 'production-line-upgrade',
-    title: 'Production Line Automation Upgrades',
+    title: 'Production Line Automation Upgrades & Lean Production',
     text: 'One-stop lean production and modular automation upgrades for existing lines across automotive parts, 3C electronics, photovoltaics, lithium battery/energy storage and textile equipment—from lean assessment and electrical upgrades to digital data collection and factory delivery.',
     icon: 'workflow',
     familySlugs: ['outsourcing-services-for-control-software-plc-labview-c', 'non-standard-automated-customized-equipment'],

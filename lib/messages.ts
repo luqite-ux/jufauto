@@ -109,7 +109,7 @@ export const SOLUTIONS_ZH = [
   },
   {
     slug: 'production-line-upgrade',
-    title: '自动化产线设备升级',
+    title: '自动化产线设备升级、精益生产',
     text: '针对汽车零部件、3C电子、光伏、新能源锂电、纺织设备老产线模块化升级，提供存量产线精益诊断、电控升级、数字化采集及工厂落地交付的一站式解决方案。',
     icon: 'workflow',
     familySlugs: ['outsourcing-services-for-control-software-plc-labview-c', 'non-standard-automated-customized-equipment'],

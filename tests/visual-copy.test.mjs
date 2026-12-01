@@ -72,7 +72,7 @@ test('fallback product families mirror the seven core business lines and hero sl
   assert.match(zhMessages, /存量产线升级与瓶颈工位改造/)
   assert.match(zhMessages, /皮带成型机与模压成型机/)
   assert.match(zhMessages, /非标自动化，定制设备/)
-  assert.match(zhMessages, /自动化产线设备升级/)
+  assert.match(zhMessages, /自动化产线设备升级、精益生产/)
   assert.match(zhMessages, /控制软件、电柜与技术服务/)
   assert.doesNotMatch(zhMessages, /东南亚/)
   assert.doesNotMatch(fallback, /Southeast Asia/i)
