@@ -39,10 +39,10 @@ export const HERO_SLIDES_ZH: HeroSlide[] = [
   },
   {
     id: 'lean-modular-retrofit',
-    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/jufauto/banner/zh-banner-2.png',
-    imageAlt: '精益诊断先行，模块化改造，缩短停机窗口，国内及东南亚工厂交付',
+    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/jufauto/banner/zh-banner-2-v2.jpg',
+    imageAlt: '精益诊断先行，模块化改造，缩短停机窗口，工厂交付',
     eyebrow: '精益诊断与交付', title: '精益诊断先行与模块化产线改造',
-    body: '从精益诊断、模块化改造到数据采集与交付培训，缩短停机窗口，支持国内及东南亚工厂交付。',
+    body: '从精益诊断、模块化改造到数据采集与交付培训，缩短停机窗口，支持高效工厂交付。',
     primary: { label: '了解企业能力', href: '/zh/capabilities' }, secondary: { label: '联系工程团队', href: '/zh/contact#rfq' },
     textSide: 'left', focusDesktop: 50, focusMobile: 50, artworkOnly: true,
   },

@@ -367,12 +367,12 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'lean-modular-retrofit',
-    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/jufauto/banner/en-banner-2.png',
+    image: 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/jufauto/banner/en-banner-2-v2.jpg',
     imageAlt:
-      'Start with a Lean Assessment — Modular Retrofits, Shorter Shutdowns, and Project Delivery in China and Southeast Asia',
+      'Start with a Lean Assessment — Modular Retrofits, Shorter Shutdowns, and Factory Delivery',
     eyebrow: 'Lean Assessment & Delivery',
     title: 'Lean Assessment & Modular Production Line Retrofits',
-    body: 'Start with a lean assessment for modular retrofits, shorter shutdowns, data collection, and handover & training across China and Southeast Asia.',
+    body: 'Start with a lean assessment for modular retrofits, shorter shutdowns, data collection, and handover & training for factory delivery.',
     primary: { label: 'View Capabilities', href: '/capabilities' },
     secondary: { label: 'Contact Engineering', href: '/contact#rfq' },
     textSide: 'left',
