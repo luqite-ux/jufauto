@@ -94,7 +94,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
     slug: 'forming-machine',
     name: 'Forming Machines (Standard Equipment)',
-    short: 'Standard forming equipment focused on belt forming machines and compression molding machines.',
+    short: 'Standard forming equipment focused on belt forming machines, compression molding machines and electrical controls; customizable to customer products.',
     description: 'Standard forming machines—especially automotive belt forming machines and compression molding machines—supplied with electrical controls and guarded structures.',
     icon: 'hammer',
   },
@@ -475,7 +475,7 @@ export const CAPABILITIES: { title: string; text: string; icon: IconKey }[] = [
   },
   {
     title: 'Standard Forming Equipment',
-    text: 'Dedicated standard forming machines focused on belt forming machines and compression molding machines with integrated controls.',
+    text: 'Dedicated standard forming machines focused on belt forming machines and compression molding machines with integrated controls; customizable to customer products.',
     icon: 'hammer',
   },
   {

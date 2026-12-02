@@ -42,7 +42,7 @@ const FAMILY_PRESENTATION: Record<string, Pick<ProductFamily, 'name' | 'short' |
   },
   'forming-machine': {
     name: 'Forming Machines (Standard Equipment)',
-    short: 'Standard forming equipment focused on belt forming machines and compression molding machines.',
+    short: 'Standard forming equipment focused on belt forming machines, compression molding machines and electrical controls; customizable to customer products.',
     description: 'Standard forming machines—especially belt forming machines and compression molding machines—supplied with electrical controls and guarded structures.',
   },
   'heavy-machinery-processing': {
@@ -95,7 +95,7 @@ const FAMILY_PRESENTATION_ZH: Record<string, Pick<ProductFamily, 'name' | 'short
   },
   'forming-machine': {
     name: '成型机（标准设备）',
-    short: '标准成型设备制造，重点聚焦皮带成型机与模压成型机。',
+    short: '重点聚焦皮带成型机、模压成型机等标准成型设备及配套电控系统；可根据客户产品定制。',
     description: '提供皮带成型机、模压成型机等标准成型设备及配套电控与安全防护结构。',
   },
   'heavy-machinery-processing': {
