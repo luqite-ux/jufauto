@@ -148,7 +148,11 @@ export async function fetchProductsData(locale: Locale = 'en'): Promise<{ produc
     const normalizedFamily = normalizeFamilySlug(row.category_slug) || row.category_slug
     const summary = localizedValue(row.description_i18n, locale, row.description_en || row.description)
     const overview = localizedValue(row.overview_i18n, locale, summary)
-    const images = [row.image_url, ...(Array.isArray(row.extra_data?.images) ? row.extra_data.images : [])]
+    const localizedGallery = row.extra_data?.images_i18n?.[locale]
+    const rawImages = Array.isArray(localizedGallery) && localizedGallery.length > 0
+      ? localizedGallery
+      : [row.image_url, ...(Array.isArray(row.extra_data?.images) ? row.extra_data.images : [])]
+    const images = rawImages
       .filter((url, index, all): url is string => typeof url === 'string' && !!url && all.indexOf(url) === index)
       .map((src) => ({ src, alt: locale === 'zh-CN' ? `${localizedValue(row.name_i18n, locale, row.name_en || row.name)} 产品图片` : `${localizedValue(row.name_i18n, locale, row.name_en || row.name)} product image` }))
     const specs = row.specs && typeof row.specs === 'object'
