@@ -410,6 +410,47 @@ export const HERO_SLIDES: HeroSlide[] = [
     focusMobile: 50,
     artworkOnly: true,
   },
+  {
+    id: 'custom-automation',
+    image: '/images/banner-1.jpg',
+    imageAlt:
+      'Automated non-standard production line with dual robotic arms, conveyor stations, 3D engineering display and machining centre',
+    eyebrow: 'Custom Automation · Non-Standard Equipment',
+    title: 'Non-Standard Custom Automation Lines & Stations',
+    body: 'Purpose-built assembly stations and multi-station production lines engineered around your workpiece, process flow and plant layout.',
+    primary: { label: 'Explore Custom Automation', href: '/products?family=non-standard-automated-customized-equipment' },
+    secondary: { label: 'Request a Quote', href: '/contact#rfq' },
+    textSide: 'left',
+    focusDesktop: 72,
+    focusMobile: 96,
+  },
+  {
+    id: 'robot-integration',
+    image: '/images/banner-3.jpg',
+    imageAlt:
+      'Integrated industrial robotics, automation stations, tooling and control software platform overview',
+    eyebrow: 'Robotic System Integration',
+    title: 'Robotic System Integration & Automated Cells',
+    body: 'Combine industrial robots, end-of-arm tooling, feeding, safety guarding and control software into executable automated cells and lines.',
+    primary: { label: 'View Solutions', href: '/solutions' },
+    secondary: { label: 'View Capabilities', href: '/capabilities' },
+    textSide: 'left',
+    focusDesktop: 70,
+    focusMobile: 80,
+  },
+  {
+    id: 'heavy-machinery-parts',
+    image: '/images/banner-5.jpg',
+    imageAlt: 'Gantry machining equipment and batch-custom machined heavy machinery parts',
+    eyebrow: 'Batch Heavy Machining · OEM Custom Processing',
+    title: 'Stocked Parts and Batch OEM Custom Machining',
+    body: 'Large-format gantry machining for heavy equipment components, stocked spare parts and batch OEM processing to your drawings or samples.',
+    primary: { label: 'Request a Quote', href: '/contact#rfq' },
+    secondary: { label: 'View Capabilities', href: '/capabilities' },
+    textSide: 'right',
+    focusDesktop: 34,
+    focusMobile: 36,
+  },
 ]
 
 /* ------------------------------------------------------------------ */

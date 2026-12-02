@@ -25,8 +25,9 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
 
   const go = (next: number) => setIndex((next + total) % total)
   const running = playing && !held
-  const artworkMode = slides.every((slide) => slide.artworkOnly)
+  const hasArtworkSlides = slides.some((slide) => slide.artworkOnly)
   const activeSlide = slides[index] ?? slides[0]
+  const activeArtwork = Boolean(activeSlide?.artworkOnly)
 
   return (
     <section
@@ -40,7 +41,7 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
     >
       <h1 className="sr-only">{chinese ? 'JUFTECH 工业自动化设备与控制系统' : 'JUFTECH industrial automation equipment and control systems'}</h1>
 
-      <div className={cn('grid', artworkMode && 'bg-stage')} aria-live={playing ? 'off' : 'polite'}>
+      <div className={cn('lg:grid', hasArtworkSlides && 'bg-stage')} aria-live={playing ? 'off' : 'polite'}>
         {slides.map((slide, i) => {
           const active = i === index
           const imageStyle = {
@@ -59,7 +60,10 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
                 aria-hidden={!active}
                 inert={!active}
                 data-active={active}
-                className="hero-slide relative [grid-area:1/1]"
+                className={cn(
+                  'hero-slide relative lg:[grid-area:1/1]',
+                  !active && 'hidden lg:block',
+                )}
               >
                 <Link
                   href={slide.primary.href}
@@ -89,7 +93,11 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
               aria-hidden={!active}
               inert={!active}
               data-active={active}
-              className="hero-slide relative flex flex-col [grid-area:1/1] lg:block lg:h-[clamp(560px,44vw,700px)]"
+              className={cn(
+                'hero-slide relative flex flex-col lg:block lg:[grid-area:1/1]',
+                hasArtworkSlides ? 'lg:h-full' : 'lg:h-[clamp(560px,44vw,700px)]',
+                !active && 'hidden lg:block',
+              )}
             >
               <div className="relative h-[240px] overflow-hidden bg-stage sm:h-[340px] lg:absolute lg:inset-0 lg:h-full">
                 <Image
@@ -103,7 +111,7 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
                 />
               </div>
 
-              <div className="relative bg-white lg:absolute lg:inset-0 lg:flex lg:items-center lg:bg-transparent lg:pb-24 lg:pt-6">
+              <div className="relative bg-white lg:absolute lg:inset-0 lg:flex lg:items-center lg:bg-transparent lg:py-8">
                 <div className="wrap w-full py-7 lg:py-0">
                   <div
                     className={cn(
@@ -152,10 +160,10 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
       <div
         className={cn(
           'border-t border-border bg-white',
-          !artworkMode && 'lg:absolute lg:inset-x-0 lg:bottom-6 lg:z-10 lg:border-t-0 lg:bg-transparent',
+          !hasArtworkSlides && 'lg:absolute lg:inset-x-0 lg:bottom-6 lg:z-10 lg:border-t-0 lg:bg-transparent',
         )}
       >
-        <div className={cn('wrap flex flex-wrap items-center justify-between gap-3 py-3', !artworkMode && 'lg:py-0')}>
+        <div className={cn('wrap flex flex-wrap items-center justify-between gap-3 py-3', !hasArtworkSlides && 'lg:py-0')}>
           <div className="flex max-w-full items-center gap-0.5 rounded-md border border-border bg-white p-1 shadow-sm sm:gap-1">
             <button type="button" aria-label={chinese ? '上一张' : 'Previous slide'} className={controlButton} onClick={() => go(index - 1)}>
               <ChevronLeft className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -187,7 +195,7 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
                       aria-label={chinese ? `转到第 ${i + 1} 张：${slide.title}` : `Go to slide ${i + 1}: ${slide.title}`}
                       aria-current={active ? 'true' : undefined}
                       onClick={() => go(i)}
-                      className="group flex h-11 w-4 items-center justify-center focus-visible:outline-2 focus-visible:outline-ring sm:w-12"
+                      className="group flex h-11 w-4 items-center justify-center focus-visible:outline-2 focus-visible:outline-ring sm:w-10"
                     >
                       <span
                         className={cn(
@@ -215,7 +223,7 @@ export function HeroCarousel({ slides = HERO_SLIDES, locale = 'en' }: { slides?:
             </span>
           </div>
 
-          {artworkMode && activeSlide ? (
+          {activeArtwork && activeSlide ? (
             <div className="flex items-center gap-2">
               <Link href={activeSlide.primary.href} className={cn(btnSignal, 'h-9 px-3.5 text-xs')}>
                 {activeSlide.primary.label}

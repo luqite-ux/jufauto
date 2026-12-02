@@ -64,6 +64,27 @@ export const HERO_SLIDES_ZH: HeroSlide[] = [
     primary: { label: '提交需求', href: '/zh/contact#rfq' }, secondary: { label: '了解企业能力', href: '/zh/capabilities' },
     textSide: 'left', focusDesktop: 50, focusMobile: 50, artworkOnly: true,
   },
+  {
+    id: 'custom-automation', image: '/images/banner-1.jpg', imageAlt: '包含机器人、输送线和加工设备的非标自动化定制生产线应用示意图',
+    eyebrow: '非标自动化 · 定制设备', title: '非标自动化定制设备与产线集成',
+    body: '围绕工件结构、工艺流程与现场布局，定制单机自动化工作站及多工位生产线。',
+    primary: { label: '查看非标自动化', href: '/zh/products?family=non-standard-automated-customized-equipment' }, secondary: { label: '提交需求', href: '/zh/contact#rfq' },
+    textSide: 'left', focusDesktop: 72, focusMobile: 96,
+  },
+  {
+    id: 'robot-integration', image: '/images/banner-3.jpg', imageAlt: '工业机器人与自动化控制系统应用示意图',
+    eyebrow: '机器人系统集成', title: '机器人系统集成与自动化单元',
+    body: '结合机器人、工装、供料、安全防护和软件控制，形成可执行的自动化单元或生产线方案。',
+    primary: { label: '了解解决方案', href: '/zh/solutions' }, secondary: { label: '了解企业能力', href: '/zh/capabilities' },
+    textSide: 'left', focusDesktop: 70, focusMobile: 80,
+  },
+  {
+    id: 'heavy-machinery-parts', image: '/images/banner-5.jpg', imageAlt: '重工机械批量机加工设备与 OEM 定制加工配件概念示意图',
+    eyebrow: '批量重型机械加工 · OEM定制加工', title: '现货配件与批量 OEM 定制机加工',
+    body: '提供重型机械零部件批量机加工及现货备件，支持按图纸或样品沟通 OEM 定制加工。',
+    primary: { label: '提交询价', href: '/zh/contact#rfq' }, secondary: { label: '了解加工能力', href: '/zh/capabilities' },
+    textSide: 'right', focusDesktop: 34, focusMobile: 36,
+  },
 ]
 
 export const PROCUREMENT_FAQ_ZH = [
