@@ -63,12 +63,20 @@ export function SiteHeader() {
   const translatedPath = localePath(pathname, chinese ? 'en' : 'zh-CN')
   const switchHref = searchParams.size ? `${translatedPath}?${searchParams.toString()}` : translatedPath
   const [open, setOpen] = useState(false)
-  const [aboutMenuOpen, setAboutMenuOpen] = useState(false)
+  const [aboutHoverOpen, setAboutHoverOpen] = useState(false)
+  const [aboutPinnedOpen, setAboutPinnedOpen] = useState(false)
+  const aboutMenuOpen = aboutHoverOpen || aboutPinnedOpen
   const [mobileAboutOpen, setMobileAboutOpen] = useState(() => isActive(pathname, localePath('/about', locale)))
   const aboutDropdownRef = useRef<HTMLDivElement | null>(null)
 
+  const closeAboutMenu = () => {
+    setAboutHoverOpen(false)
+    setAboutPinnedOpen(false)
+  }
+
   useEffect(() => {
-    setAboutMenuOpen(false)
+    setAboutHoverOpen(false)
+    setAboutPinnedOpen(false)
     if (isActive(pathname, localePath('/about', locale))) {
       setMobileAboutOpen(true)
     }
@@ -78,11 +86,15 @@ export function SiteHeader() {
     if (!aboutMenuOpen) return
     const handlePointerDown = (event: MouseEvent) => {
       if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(event.target as Node)) {
-        setAboutMenuOpen(false)
+        setAboutHoverOpen(false)
+        setAboutPinnedOpen(false)
       }
     }
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setAboutMenuOpen(false)
+      if (event.key === 'Escape') {
+        setAboutHoverOpen(false)
+        setAboutPinnedOpen(false)
+      }
     }
     document.addEventListener('mousedown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
@@ -137,8 +149,8 @@ export function SiteHeader() {
                     key={link.href}
                     ref={aboutDropdownRef}
                     className="relative"
-                    onMouseEnter={() => setAboutMenuOpen(true)}
-                    onMouseLeave={() => setAboutMenuOpen(false)}
+                    onMouseEnter={() => setAboutHoverOpen(true)}
+                    onMouseLeave={() => setAboutHoverOpen(false)}
                   >
                     <div className="flex items-center">
                       <Link
@@ -157,7 +169,7 @@ export function SiteHeader() {
                         aria-label={chinese ? '展开关于九峰二级菜单' : 'Toggle About submenu'}
                         aria-expanded={aboutMenuOpen}
                         aria-haspopup="menu"
-                        onClick={() => setAboutMenuOpen((prev) => !prev)}
+                        onClick={() => setAboutPinnedOpen((prev) => !prev)}
                         className={cn(
                           '-ml-2 inline-flex size-7 items-center justify-center rounded-sm text-ink/70 transition-colors hover:text-primary',
                           active && 'text-primary',
@@ -186,7 +198,7 @@ export function SiteHeader() {
                                 key={sub.href}
                                 href={subHref}
                                 role="menuitem"
-                                onClick={() => setAboutMenuOpen(false)}
+                                onClick={closeAboutMenu}
                                 aria-current={subActive ? 'page' : undefined}
                                 className={cn(
                                   'block rounded-md px-3.5 py-2.5 transition-colors duration-150',
