@@ -34,6 +34,11 @@ export async function SiteFooter({ locale = 'en' }: { locale?: Locale }) {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={localePath('/about/patents', locale)} className="text-ink/80 transition-colors duration-200 hover:text-primary">
+                {zh ? '专利与知识产权' : 'Patents & IP'}
+              </Link>
+            </li>
           </ul>
         </nav>
 

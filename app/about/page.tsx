@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { MapPin, Mail, Phone } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Award, MapPin, Mail, Phone } from 'lucide-react'
 import { EvidenceSection, FactsBand } from '@/components/home/engineering-sections'
 import { PageHeader } from '@/components/site/page-header'
 import { Reveal } from '@/components/site/reveal'
@@ -47,6 +48,16 @@ export default function AboutPage() {
               The product catalogue is organised into {PRODUCT_FAMILIES.length} procurement families so buyers can move
               from a requirement to the right conversation quickly.
             </p>
+            <div className="pt-2">
+              <Link
+                href="/about/patents"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-stage px-4 py-2.5 text-sm font-medium text-primary transition-colors duration-200 hover:border-primary hover:bg-accent"
+              >
+                <Award className="size-4 text-signal-ink" strokeWidth={1.75} aria-hidden="true" />
+                <span>View Patents, Software Copyrights &amp; Trademarks</span>
+                <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+            </div>
           </Reveal>
 
           <Reveal index={1}>

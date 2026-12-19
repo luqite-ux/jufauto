@@ -7,7 +7,7 @@ export const revalidate = 60
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = 'https://jufauto.com'
   const [{ products }, articles] = await Promise.all([fetchProductsData(), getPublishedArticles()])
-  const staticRoutes = ['', '/products', '/solutions', '/capabilities', '/about', '/news', '/contact']
+  const staticRoutes = ['', '/products', '/solutions', '/capabilities', '/about', '/about/patents', '/news', '/contact']
   const entries = [
     ...staticRoutes.map((route) => ({ route: route || '/', lastModified: new Date(), changeFrequency: route === '' ? 'weekly' as const : 'monthly' as const, priority: route === '' ? 1 : 0.7 })),
     ...products.map((product) => ({ route: `/products/${product.slug}`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.8 })),
